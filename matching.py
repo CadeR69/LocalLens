@@ -1,3 +1,4 @@
+import math
 import re
 
 def words(text):
@@ -12,3 +13,11 @@ def matches(item_name, title):
     enough_words = len(shared) >= min(2, len(item_words))
     mostly_same = len(shared) / len(item_words) >= 0.6
     return enough_words and mostly_same
+
+
+def miles_between(lat1, lon1, lat2, lon2):
+    north = (lat2 - lat1) * 69
+    east = (lon2 - lon1) * 69 * math.cos(math.radians(lat1))
+    return math.hypot(north, east)
+
+
