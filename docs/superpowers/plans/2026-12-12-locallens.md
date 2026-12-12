@@ -1,0 +1,119 @@
+# LocalLens Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: superpowers:executing-plans. In this
+> project **Cade types every line**; Claude gives one step at a time with the code
+> shown and explained. Steps use checkbox (`- [ ]`) syntax.
+
+**Goal:** A Chrome extension that shows which nearby shops have the product on the page.
+
+**Architecture:** One FastAPI app with a SQLite file serves the search address, the
+shop owner page and a practice product page. A Manifest V3 popup reads the page
+title and calls the search address.
+
+**Tech Stack:** Python 3.9, FastAPI, `sqlite3`, plain HTML and JavaScript.
+
+**Spec:** `docs/superpowers/specs/2026-12-12-locallens-design.md`
+
+## Global Constraints
+
+- Python 3.9: no `str | None` type hints.
+- No new packages. Tests are plain `assert`s run with `.venv/bin/python test_app.py`.
+- `.gitignore` holds `.venv/`, `*.db`, `__pycache__/`.
+- Server address: `http://127.0.0.1:8001`. Start it with
+  `.venv/bin/python -m uvicorn main:app --reload --port 8001`.
+- Distances are straight-line miles.
+
+## Review Focus
+
+1. Empty or punctuation-only item name: never matches any page.
+2. `lat`, `lon` or `radius_miles` out of range: rejected with 422.
+3. A shop's key used on another shop's item: 404, item unchanged.
+4. Server not running: the popup says so.
+5. Location refused: the popup uses the typed latitude and longitude.
+
+---
+
+### Task 1: Server, database and made-up shops
+
+**Files:** `main.py`, `database.py`, `seed.py`, `.gitignore`
+
+**Produces:** `database.connect() -> sqlite3.Connection` (rows readable by name),
+`database.init_db() -> None`, `database.hash_key(key: str) -> str` (SHA-256 hex).
+Tables `stores(id, name, address, lat, lon, key_hash)` and
+`items(id, store_id, name, price_cents, quantity)`.
+
+- [ ] `GET /` returns `{"message": "LocalLens is running"}`; see it in the browser
+- [ ] `database.py`
+- [ ] `seed.py`: run as `.venv/bin/python seed.py LAT LON`; makes 3 made-up shops
+      around that point with items, prints each shop's key once (`secrets.token_urlsafe`)
+- [ ] Commit
+
+### Task 2: Matching and distance
+
+**Files:** `matching.py`, `test_app.py`
+
+**Produces:** `matches(item_name: str, title: str) -> bool`,
+`miles_between(lat1, lon1, lat2, lon2) -> float`
+
+- [ ] Write the tests first and watch them fail:
+
+```python
+assert matches("Cordless Drill", "DeWalt 20V Cordless Drill Driver Kit")
+assert not matches("Cordless Drill", "Cordless Phone")
+assert matches("Hammer", "Claw Hammer 16 oz")
+assert not matches("!!!", "Claw Hammer")
+assert miles_between(36, -88, 36, -88) == 0
+assert 68 < miles_between(36, -88, 37, -88) < 70
+```
+
+- [ ] `matches`: lowercase words; at least 60% of the item's words in the title,
+      and at least 2 (1 for a one-word name); no words means False
+- [ ] `miles_between`: haversine, Earth radius 3958.8
+- [ ] Tests pass; commit
+
+### Task 3: Search address
+
+**Files:** `main.py`, `test_app.py`
+
+**Produces:** `GET /api/search?q=&lat=&lon=&radius_miles=` returning a list of
+`{store, address, item, price_cents, quantity, distance_miles, map_url}`, nearest
+first. `q` 1 to 300 characters; `lat` -90 to 90; `lon` -180 to 180;
+`radius_miles` over 0, up to 100, default 10.
+
+- [ ] Test with `fastapi.testclient.TestClient`: a bad `lat` gives 422
+- [ ] Write the address; try it in the browser; commit
+
+### Task 4: Owner page
+
+**Files:** `main.py`, `static/owner.html`, `static/owner.js`, `test_app.py`
+
+**Consumes:** `hash_key`. **Produces:** `GET/POST /api/inventory`,
+`PUT/DELETE /api/inventory/{item_id}` with header `X-Store-Key`; body
+`{name, price_cents >= 0, quantity >= 0}`; page at `/owner`.
+
+- [ ] Tests: missing or wrong key gives 401; another shop's item gives 404
+- [ ] Addresses, then the page (labels on every field, `textContent` for names)
+- [ ] Commit
+
+### Task 5: Extension
+
+**Files:** `static/practice.html`, `extension/manifest.json`,
+`extension/popup.html`, `extension/popup.js`, `main.py` (`/practice`)
+
+**Consumes:** the search address.
+
+- [ ] Practice page with `<h1 id="productTitle">`
+- [ ] Manifest V3: permissions `activeTab`, `scripting`, `storage`, `geolocation`;
+      host permission `http://127.0.0.1:8001/*`
+- [ ] Popup: read `#productTitle`, else "page not supported" plus a search box
+- [ ] Location with typed fallback; radius choice; both saved
+- [ ] Results, "no shops found", and "server not running" messages
+- [ ] Load unpacked at `chrome://extensions`; try practice and Amazon; commit
+
+### Task 6: README and demo
+
+**Files:** `README.md`
+
+- [ ] What it is, how to run it, known limits
+- [ ] Website pre-launch checklist on the owner page
+- [ ] Demo and submit

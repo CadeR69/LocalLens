@@ -1,0 +1,101 @@
+# LocalLens design
+
+Status: approved by Cade (2026-12-12)
+
+## Why
+
+A bounty (800 XP, "weekend build", 7 days once claimed). Someone shopping online
+should see which nearby local shops have the same product.
+
+## What it must do (from the bounty)
+
+1. A working Chrome extension
+2. Read product names from supported shopping pages
+3. Match them against a local inventory database
+4. Show nearby businesses and availability
+5. Let store owners manage their inventory
+6. Filter by location and distance
+
+## Not building
+
+Accounts and passwords, payments, links to real shops' sales systems, a map
+inside the popup, Chrome Web Store publishing, shopping sites beyond Amazon.
+
+A failure would be: the demo breaks because Amazon changed its page, or there is
+code in it Cade cannot explain.
+
+## Approaches
+
+| | A: small and solid (picked) | B: bigger |
+|---|---|---|
+| Pages | Amazon + our own practice page | several real sites |
+| Owners | one page, secret key per shop | accounts and logins |
+| Maps | link to Google Maps | map in the popup |
+
+Cade picked A: it covers all six requirements with less that can break in 7 days.
+
+## How it works
+
+```
+product page -> extension popup -> GET /api/search -> FastAPI -> SQLite
+                                                        ^
+                                        owner page (shop's secret key)
+```
+
+### Server (FastAPI, Python 3.9, built-in `sqlite3`)
+
+- `stores`: id, name, address, lat, lon, key_hash
+- `items`: id, store_id, name, price_cents, quantity
+- `GET /api/search?q=&lat=&lon=&radius_miles=` returns shop, item, price,
+  quantity, distance in miles and a Google Maps link, nearest first.
+- `GET/POST /api/inventory`, `PUT/DELETE /api/inventory/{id}`: the shop's key
+  goes in an `X-Store-Key` header. A shop can only touch its own items.
+- `/owner` (inventory page) and `/practice` (fake product page).
+- A seed script makes a few made-up shops and prints their keys once.
+
+### Matching
+
+Lowercase both names, drop punctuation, split into words. An item matches when
+at least 60% of its words (and at least 2, or all of a one-word name) appear in
+the page title. Known limit: it can mix up sizes or models.
+
+### Distance
+
+Haversine formula (straight-line miles), no maps service.
+
+### Extension (Manifest V3, plain JavaScript)
+
+- Runs only when clicked (`activeTab`, `scripting`).
+- Reads `#productTitle` on Amazon and on the practice page. Otherwise it says
+  the page is not supported and offers a search box.
+- Location: the browser's, with a typed latitude and longitude as a fallback.
+  Saved with the chosen radius in `chrome.storage.local`.
+- Shows results with `textContent`, so a shop's typed text cannot run as code.
+- Talks only to `http://127.0.0.1:8001`, sending the product name and location.
+
+## Constraints
+
+- No `str | None` style type hints (Python 3.9).
+- The database file, keys and `.venv` stay out of Git.
+- Cade types the code; Claude guides one step at a time.
+
+## Checks
+
+- `test_app.py`: matching, distance, and a wrong key being rejected.
+- By hand: click the extension on the practice page and one Amazon page.
+- Before submitting: the website pre-launch checklist for the owner page.
+
+## Build order
+
+1. Server starts, database and made-up shops
+2. Matching and distance, with tests
+3. Search address
+4. Owner page
+5. Extension
+6. README and demo
+
+## Assumed, to confirm
+
+- The demo runs on Cade's laptop. If the bounty needs a public web address,
+  hosting is an extra step.
+- The bounty allows made-up shops and AI guidance.
