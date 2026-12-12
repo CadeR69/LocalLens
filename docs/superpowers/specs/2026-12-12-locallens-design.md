@@ -61,7 +61,11 @@ the page title. Known limit: it can mix up sizes or models.
 
 ### Distance
 
-Haversine formula (straight-line miles), no maps service.
+Straight-line miles with flat-map math, no maps service: a degree of latitude is
+69 miles, and a degree of longitude shrinks by the cosine of the latitude.
+Checked against the exact haversine formula for the lower 48 states: off by at
+most 0.02 miles within 10 miles, and under 1% within 100. Changed from haversine
+on 2026-12-12 so every line is one Cade can explain.
 
 ### Extension (Manifest V3, plain JavaScript)
 

@@ -42,11 +42,11 @@ title and calls the search address.
 Tables `stores(id, name, address, lat, lon, key_hash)` and
 `items(id, store_id, name, price_cents, quantity)`.
 
-- [ ] `GET /` returns `{"message": "LocalLens is running"}`; see it in the browser
-- [ ] `database.py`
-- [ ] `seed.py`: run as `.venv/bin/python seed.py LAT LON`; makes 3 made-up shops
+- [x] `GET /` returns `{"message": "LocalLens is running"}`; see it in the browser
+- [x] `database.py`
+- [x] `seed.py`: run as `.venv/bin/python seed.py LAT LON`; makes 3 made-up shops
       around that point with items, prints each shop's key once (`secrets.token_urlsafe`)
-- [ ] Commit
+- [x] Commit
 
 ### Task 2: Matching and distance
 
@@ -66,9 +66,10 @@ assert miles_between(36, -88, 36, -88) == 0
 assert 68 < miles_between(36, -88, 37, -88) < 70
 ```
 
-- [ ] `matches`: lowercase words; at least 60% of the item's words in the title,
+- [x] `matches`: lowercase words; at least 60% of the item's words in the title,
       and at least 2 (1 for a one-word name); no words means False
-- [ ] `miles_between`: haversine, Earth radius 3958.8
+- [ ] `miles_between`: flat-map math (69 miles per degree, `math.cos` for
+      longitude, `math.hypot`)
 - [ ] Tests pass; commit
 
 ### Task 3: Search address
