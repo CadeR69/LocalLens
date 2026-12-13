@@ -111,7 +111,7 @@ first. `q` 1 to 300 characters; `lat` -90 to 90; `lon` -180 to 180;
 - [x] Popup: read `#productTitle`, else "page not supported" plus a search box
 - [x] Location with typed fallback; radius choice; both saved
 - [x] Results (Google Maps link made from `lat` and `lon`), "no shops found", and "server not running" messages
-- [ ] Load unpacked at `chrome://extensions`; try practice and Amazon; commit
+- [x] Load unpacked at `chrome://extensions`; try practice and Amazon; commit
 
 ### Task 6: README and demo
 

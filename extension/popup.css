@@ -1,0 +1,103 @@
+:root {
+  --ink: #23281f;
+  --paper: #f5f1e6;
+  --card: #fffdf7;
+  --line: #8a8470;
+  --green: #1f5b3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 22rem;
+  margin: 0;
+  padding: 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.4 system-ui;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+label:first-child,
+button[type="submit"] {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+}
+
+button {
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  color: var(--card);
+  background: var(--green);
+  border-color: var(--green);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+#message {
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+
+#results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 0.5rem 0;
+  border-top: 1px dashed var(--line);
+  overflow-wrap: anywhere;
+}
+
+h2,
+li p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+a {
+  display: inline-block;
+  padding: 0.125rem 0;
+  color: var(--green);
+}
