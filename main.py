@@ -5,13 +5,17 @@ from fastapi import (
     HTTPException,
     Query,
 )
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import database
 from matching import matches, miles_between
 
 app = FastAPI()
-
+app.mount(
+    "/owner",
+    StaticFiles(directory="owner", html=True),
+)
 
 @app.get("/")
 def home():
