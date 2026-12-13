@@ -40,11 +40,11 @@ async function showShelf() {
     row.insertCell().textContent = item.name;
     row.insertCell().textContent = `$${price}`;
     row.insertCell().textContent = item.quantity;
-  }
-      row.insertCell().append(
+    row.insertCell().append(
       button("Change", item, change),
       button("Remove", item, remove),
     );
+  }
   shop.hidden = false;
   return `Items on your shelf: ${items.length}`;
 }
@@ -65,7 +65,7 @@ itemForm.addEventListener("submit", (event) => {
     quantity: Number(data.get("quantity")),
   };
   attempt(async () => {
-        if (changing) {
+    if (changing) {
       await ask("PUT", `${url}/${changing}`, item);
     } else {
       await ask("POST", url, item);
