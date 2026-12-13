@@ -49,3 +49,21 @@ keyForm.addEventListener("submit", (event) => {
   event.preventDefault();
   attempt(showShelf);
 });
+
+const itemForm = document.querySelector("#item-form");
+
+itemForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(itemForm);
+  const item = {
+    name: data.get("name"),
+    price_cents: Math.round(data.get("price") * 100),
+    quantity: Number(data.get("quantity")),
+  };
+  attempt(async () => {
+    await ask("POST", url, item);
+    itemForm.reset();
+    await showShelf();
+    return `Saved ${item.name}.`;
+  });
+});
