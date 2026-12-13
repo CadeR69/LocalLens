@@ -55,7 +55,7 @@ Tables `stores(id, name, address, lat, lon, key_hash)` and
 **Produces:** `matches(item_name: str, title: str) -> bool`,
 `miles_between(lat1, lon1, lat2, lon2) -> float`
 
-- [ ] Write the tests first and watch them fail:
+- [x] Write the tests first and watch them fail:
 
 ```python
 assert matches("Cordless Drill", "DeWalt 20V Cordless Drill Driver Kit")
@@ -68,9 +68,9 @@ assert 68 < miles_between(36, -88, 37, -88) < 70
 
 - [x] `matches`: lowercase words; at least 60% of the item's words in the title,
       and at least 2 (1 for a one-word name); no words means False
-- [ ] `miles_between`: flat-map math (69 miles per degree, `math.cos` for
+- [x] `miles_between`: flat-map math (69 miles per degree, `math.cos` for
       longitude, `math.hypot`)
-- [ ] Tests pass; commit
+- [x] Tests pass; commit
 
 ### Task 3: Search address
 
