@@ -109,8 +109,8 @@ first. `q` 1 to 300 characters; `lat` -90 to 90; `lon` -180 to 180;
 - [x] Manifest V3: permissions `activeTab`, `scripting`, `storage`, `geolocation`;
       host permission `http://127.0.0.1:8001/*`
 - [x] Popup: read `#productTitle`, else "page not supported" plus a search box
-- [ ] Location with typed fallback; radius choice; both saved
-- [ ] Results (Google Maps link made from `lat` and `lon`), "no shops found", and "server not running" messages
+- [x] Location with typed fallback; radius choice; both saved
+- [x] Results (Google Maps link made from `lat` and `lon`), "no shops found", and "server not running" messages
 - [ ] Load unpacked at `chrome://extensions`; try practice and Amazon; commit
 
 ### Task 6: README and demo
