@@ -119,4 +119,36 @@ first. `q` 1 to 300 characters; `lat` -90 to 90; `lon` -180 to 180;
 
 - [x] What it is, how to run it, known limits
 - [x] Website pre-launch checklist on the owner page
-- [ ] Demo and submit
+
+Tasks 7 to 10 were added on 2026-12-13, after reading the full brief on codyza.
+The spec's list of six requirements was incomplete: the brief has nine.
+
+### Task 7: Show when stock was last updated
+
+**Files:** `database.py`, `main.py`, `test_app.py`, `extension/popup.js`
+
+- [x] Every item remembers when it was last added or changed
+- [x] The popup shows that date for each shop
+- [x] Test; commit
+
+### Task 8: Caching, so the popup asks the server less often
+
+**Files:** `main.py`, `extension/popup.js`, `test_app.py`
+
+- [x] Opening the popup again within 5 minutes reuses the last answer
+- [x] The Find shops button always asks the server again
+- [ ] Test; add both to the README; commit
+
+### Task 9: Interviews
+
+**Files:** `docs/interviews.md`
+
+- [ ] Question sheet
+- [ ] Two real conversations with local business owners, written up
+
+### Task 10: Hand in by Friday 2026-12-18
+
+- [ ] GitHub repository (the form requires a link)
+- [ ] Codyza's pre-review; fix what it finds
+- [ ] Submit
+- [ ] Optional: a live link (+150 XP)

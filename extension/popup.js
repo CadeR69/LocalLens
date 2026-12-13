@@ -28,12 +28,13 @@ async function readPage() {
 const server = "http://127.0.0.1:8001";
 const results = document.querySelector("#results");
 
-async function findShops() {
+async function findShops(cache = "default") {
   const search = new URLSearchParams(new FormData(form));
   results.replaceChildren();
   message.textContent = "Looking...";
   const answer = await fetch(
-    `${server}/api/search?${search}`
+    `${server}/api/search?${search}`,
+    { cache },
   ).catch(() => null);
   if (!answer) {
     message.textContent = "The LocalLens server isn't running.";
@@ -59,16 +60,19 @@ function showShops(shops) {
     const name = document.createElement("h2");
     const item = document.createElement("p");
     const place = document.createElement("p");
+    const updated = document.createElement("p");
     const map = document.createElement("a");
     name.textContent = shop.store;
     item.textContent = `${shop.item}, $${price}, ${stock}`;
     place.textContent =
       `${shop.address}, ${shop.distance_miles} miles away`;
+    const when = new Date(`${shop.updated_at}Z`);
+    updated.textContent = `Updated ${when.toLocaleString()}`;
     map.textContent = `Map to ${shop.store}`;
     map.href = "https://www.google.com/maps/search/"
       + `?api=1&query=${shop.lat},${shop.lon}`;
     map.target = "_blank";
-    row.append(name, item, place, map);
+    row.append(name, item, place, updated, map);
     results.append(row);
   }
 }
@@ -80,7 +84,7 @@ form.addEventListener("submit", (event) => {
     lon: boxes.lon.value,
     radius_miles: boxes.radius_miles.value,
   });
-  findShops();
+  findShops("reload");
 });
 
 const locate = document.querySelector("#locate");

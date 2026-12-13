@@ -16,6 +16,12 @@ should see which nearby local shops have the same product.
 5. Let store owners manage their inventory
 6. Filter by location and distance
 
+Missed at first, added 2026-12-13 from the full brief:
+
+7. Show when inventory was last updated
+8. Cache results to make fewer API requests
+9. Interview at least two local business owners and document their feedback
+
 ## Not building
 
 Accounts and passwords, payments, links to real shops' sales systems, a map

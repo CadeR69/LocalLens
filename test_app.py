@@ -24,11 +24,14 @@ database.DB_FILE = "test.db"
 database.init_db()
 
 for shop in ["dave", "smith"]:
-    database.run("""
+    database.run(
+        """
         INSERT INTO stores
         (name, address, lat, lon, key_hash)
         VALUES (?, '1 Test St', 36, -88, ?)
-    """, [shop, database.hash_key(shop)])
+    """,
+        [shop, database.hash_key(shop)],
+    )
 
 url = "/api/inventory"
 dave = {"X-Store-Key": "dave"}
@@ -55,6 +58,13 @@ saw["quantity"] = 1
 client.put(saw_url, headers=dave, json=saw)
 shelf = client.get(url, headers=dave).json()
 assert shelf[0]["quantity"] == 1
+
+database.run("UPDATE items SET updated_at = '2020-01-01'")
+client.put(saw_url, headers=dave, json=saw)
+near = "/api/search?q=saw&lat=36&lon=-88"
+found = client.get(near)
+assert found.json()[0]["updated_at"] > "2026"
+assert "max-age" in found.headers["Cache-Control"]
 
 saw["price_cents"] = -1
 refused = client.post(url, headers=dave, json=saw)
