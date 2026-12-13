@@ -66,6 +66,12 @@ found = client.get(near)
 assert found.json()[0]["updated_at"] > "2026"
 assert "max-age" in found.headers["Cache-Control"]
 
+north = "/api/search?q=saw&lat=36.29&lon=-88&radius_miles="
+assert len(client.get(north + "25").json()) == 1
+assert client.get(north + "10").json() == []
+west = "/api/search?q=saw&lat=36&lon=-88.43&radius_miles=25"
+assert len(client.get(west).json()) == 1
+
 saw["price_cents"] = -1
 refused = client.post(url, headers=dave, json=saw)
 assert refused.status_code == 422

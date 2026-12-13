@@ -148,7 +148,10 @@ The spec's list of six requirements was incomplete: the brief has nine.
 
 ### Task 10: Hand in by Friday 2026-12-18
 
-- [ ] GitHub repository (the form requires a link)
-- [ ] Codyza's pre-review; fix what it finds
+- [x] GitHub repository (the form requires a link)
+- [x] Codyza's pre-review: 8/10, "fully ready to submit"
+- [x] Its search fix: only load shops in a square around the shopper, sized by the
+      distance they picked (its sample used a fixed size, which hid shops past
+      about 11 miles). Its test layout suggestion was skipped
 - [ ] Submit
 - [ ] Optional: a live link (+150 XP)

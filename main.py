@@ -1,3 +1,5 @@
+import math
+
 from fastapi import (
     Depends,
     FastAPI,
@@ -38,8 +40,13 @@ def search(
 ):
     # For 5 minutes, Chrome can reuse this answer instead of asking again.
     response.headers["Cache-Control"] = "private, max-age=300"
+    # Only load shops in a square around the shopper, as big as the distance
+    # they picked. The exact distance is checked below.
+    north = radius_miles / 69
+    east = north / math.cos(math.radians(lat))
     conn = database.connect()
-    rows = conn.execute("""
+    rows = conn.execute(
+        """
         SELECT stores.name AS store,
                address, lat, lon,
                items.name AS item,
@@ -47,7 +54,11 @@ def search(
         FROM items
         JOIN stores
         ON stores.id = items.store_id
-    """).fetchall()
+        WHERE lat BETWEEN ? AND ?
+        AND lon BETWEEN ? AND ?
+    """,
+        [lat - north, lat + north, lon - east, lon + east],
+    ).fetchall()
     conn.close()
 
     results = []
