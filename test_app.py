@@ -37,4 +37,29 @@ wrong = {"X-Store-Key": "guess"}
 assert client.get(url).status_code == 401
 assert client.get(url, headers=wrong).status_code == 401
 assert client.get(url, headers=dave).json() == []
+smith = {"X-Store-Key": "smith"}
+saw = {"name": "Saw", "price_cents": 1999, "quantity": 2}
+
+made = client.post(url, headers=dave, json=saw)
+assert made.status_code == 201
+saw_id = made.json()["id"]
+saw_url = f"{url}/{saw_id}"
+
+assert client.get(url, headers=smith).json() == []
+sneaky = client.put(saw_url, headers=smith, json=saw)
+assert sneaky.status_code == 404
+sneaky = client.delete(saw_url, headers=smith)
+assert sneaky.status_code == 404
+
+saw["quantity"] = 1
+client.put(saw_url, headers=dave, json=saw)
+shelf = client.get(url, headers=dave).json()
+assert shelf[0]["quantity"] == 1
+
+saw["price_cents"] = -1
+refused = client.post(url, headers=dave, json=saw)
+assert refused.status_code == 422
+
+client.delete(saw_url, headers=dave)
+assert client.get(url, headers=dave).json() == []
 print("all tests passed")
