@@ -5,6 +5,7 @@ from fastapi import (
     HTTPException,
     Query,
 )
+from pydantic import BaseModel, Field
 
 import database
 from matching import matches, miles_between
@@ -71,3 +72,28 @@ def list_items(store: int = Depends(find_store)):
         WHERE store_id = ?
         ORDER BY name
     """, [store])
+    
+    
+    class Item(BaseModel):
+    name: str = Field(pattern=r"\w", max_length=200)
+    price_cents: int = Field(ge=0, le=10_000_000)
+    quantity: int = Field(ge=0, le=1_000_000)
+
+
+@app.post("/api/inventory", status_code=201)
+def add_item(
+    item: Item,
+    store: int = Depends(find_store),
+):
+    added = database.run("""
+        INSERT INTO items
+        (store_id, name, price_cents, quantity)
+        VALUES (?, ?, ?, ?)
+        RETURNING id
+    """, [
+        store,
+        item.name,
+        item.price_cents,
+        item.quantity,
+    ])
+    return added[0]
