@@ -14,6 +14,8 @@ from pydantic import BaseModel, Field
 import database
 from matching import matches, miles_between
 
+# No CORS headers, on purpose. The extension gets in through host_permissions
+# in manifest.json, and other websites can't read this server's answers.
 app = FastAPI()
 database.init_db()
 app.mount(
@@ -45,8 +47,7 @@ def search(
     # they picked. The exact distance is checked below.
     north = radius_miles / 69
     east = north / math.cos(math.radians(lat))
-    conn = database.connect()
-    rows = conn.execute(
+    rows = database.run(
         """
         SELECT stores.name AS store,
                address, lat, lon,
@@ -59,12 +60,10 @@ def search(
         AND lon BETWEEN ? AND ?
     """,
         [lat - north, lat + north, lon - east, lon + east],
-    ).fetchall()
-    conn.close()
+    )
 
     results = []
-    for row in rows:
-        result = dict(row)
+    for result in rows:
         if not matches(result["item"], q):
             continue
         miles = miles_between(lat, lon, result["lat"], result["lon"])
