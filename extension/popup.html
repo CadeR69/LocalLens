@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LocalLens</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <h1>LocalLens</h1>
+  <form id="search-form">
+    <label>
+      Product
+      <input name="q" type="text"
+             maxlength="300" required>
+    </label>
+    <button type="submit">Find shops</button>
+  </form>
+  <p id="message" role="status"></p>
+  <ul id="results"></ul>
+</body>
+</html>
