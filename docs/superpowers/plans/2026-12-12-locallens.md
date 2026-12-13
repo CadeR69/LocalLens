@@ -66,8 +66,8 @@ assert miles_between(36, -88, 36, -88) == 0
 assert 68 < miles_between(36, -88, 37, -88) < 70
 ```
 
-- [x] `matches`: lowercase words; at least 60% of the item's words in the title,
-      and at least 2 (1 for a one-word name); no words means False
+- [x] `matches`: lowercase words, scored against the shorter name; at least 60%
+      of its words shared, and at least 2 (1 if it has one word); no words means False
 - [x] `miles_between`: flat-map math (69 miles per degree, `math.cos` for
       longitude, `math.hypot`)
 - [x] Tests pass; commit
@@ -77,7 +77,7 @@ assert 68 < miles_between(36, -88, 37, -88) < 70
 **Files:** `main.py`, `test_app.py`
 
 **Produces:** `GET /api/search?q=&lat=&lon=&radius_miles=` returning a list of
-`{store, address, item, price_cents, quantity, distance_miles, map_url}`, nearest
+`{store, address, lat, lon, item, price_cents, quantity, distance_miles}`, nearest
 first. `q` 1 to 300 characters; `lat` -90 to 90; `lon` -180 to 180;
 `radius_miles` over 0, up to 100, default 10.
 
@@ -108,7 +108,7 @@ first. `q` 1 to 300 characters; `lat` -90 to 90; `lon` -180 to 180;
       host permission `http://127.0.0.1:8001/*`
 - [ ] Popup: read `#productTitle`, else "page not supported" plus a search box
 - [ ] Location with typed fallback; radius choice; both saved
-- [ ] Results, "no shops found", and "server not running" messages
+- [ ] Results (Google Maps link made from `lat` and `lon`), "no shops found", and "server not running" messages
 - [ ] Load unpacked at `chrome://extensions`; try practice and Amazon; commit
 
 ### Task 6: README and demo

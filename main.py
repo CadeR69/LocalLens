@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 
 import database
 from matching import matches, miles_between
@@ -13,10 +13,10 @@ def home():
 
 @app.get("/api/search")
 def search(
-    q: str,
-    lat: float,
-    lon: float,
-    radius_miles: float = 10,
+    q: str = Query(min_length=1, max_length=300),
+    lat: float = Query(ge=-90, le=90),
+    lon: float = Query(ge=-180, le=180),
+    radius_miles: float = Query(default=10, gt=0, le=100),
 ):
     conn = database.connect()
     rows = conn.execute("""

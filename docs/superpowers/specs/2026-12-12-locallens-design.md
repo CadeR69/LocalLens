@@ -46,8 +46,9 @@ product page -> extension popup -> GET /api/search -> FastAPI -> SQLite
 
 - `stores`: id, name, address, lat, lon, key_hash
 - `items`: id, store_id, name, price_cents, quantity
-- `GET /api/search?q=&lat=&lon=&radius_miles=` returns shop, item, price,
-  quantity, distance in miles and a Google Maps link, nearest first.
+- `GET /api/search?q=&lat=&lon=&radius_miles=` returns shop, address,
+  location, item, price, quantity and distance in miles, nearest first. The
+  popup turns the location into a Google Maps link.
 - `GET/POST /api/inventory`, `PUT/DELETE /api/inventory/{id}`: the shop's key
   goes in an `X-Store-Key` header. A shop can only touch its own items.
 - `/owner` (inventory page) and `/practice` (fake product page).
@@ -55,9 +56,10 @@ product page -> extension popup -> GET /api/search -> FastAPI -> SQLite
 
 ### Matching
 
-Lowercase both names, drop punctuation, split into words. An item matches when
-at least 60% of its words (and at least 2, or all of a one-word name) appear in
-the page title. Known limit: it can mix up sizes or models.
+Lowercase both names, drop punctuation, split into words, and score against the
+shorter of the two names. They match when they share at least 60% of its words,
+and at least 2 (1 if it has only one word). So a search for just "drill" finds
+"Cordless Drill". Known limit: it can mix up sizes or models.
 
 ### Distance
 
