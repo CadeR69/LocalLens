@@ -117,6 +117,6 @@ first. `q` 1 to 300 characters; `lat` -90 to 90; `lon` -180 to 180;
 
 **Files:** `README.md`
 
-- [ ] What it is, how to run it, known limits
+- [x] What it is, how to run it, known limits
 - [ ] Website pre-launch checklist on the owner page
 - [ ] Demo and submit
