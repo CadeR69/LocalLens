@@ -97,3 +97,41 @@ def add_item(
         item.quantity,
     ])
     return added[0]
+
+
+@app.put("/api/inventory/{item_id}")
+def change_item(
+    item_id: int,
+    item: Item,
+    store: int = Depends(find_store),
+):
+    changed = database.run("""
+        UPDATE items
+        SET name = ?, price_cents = ?, quantity = ?
+        WHERE id = ? AND store_id = ?
+        RETURNING id
+    """, [
+        item.name,
+        item.price_cents,
+        item.quantity,
+        item_id,
+        store,
+    ])
+    if not changed:
+        raise HTTPException(404, "Not in your store")
+    return changed[0]
+
+
+@app.delete("/api/inventory/{item_id}")
+def remove_item(
+    item_id: int,
+    store: int = Depends(find_store),
+):
+    removed = database.run("""
+        DELETE FROM items
+        WHERE id = ? AND store_id = ?
+        RETURNING id
+    """, [item_id, store])
+    if not removed:
+        raise HTTPException(404, "Not in your store")
+    return removed[0]
