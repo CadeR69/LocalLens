@@ -102,6 +102,7 @@ function remove(item) {
   if (!confirm(`Remove ${item.name}?`)) return;
   attempt(async () => {
     await ask("DELETE", `${url}/${item.id}`);
+    if (changing === item.id) itemForm.reset();
     await showShelf();
     return `Removed ${item.name}.`;
   });
