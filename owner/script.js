@@ -41,6 +41,10 @@ async function showShelf() {
     row.insertCell().textContent = `$${price}`;
     row.insertCell().textContent = item.quantity;
   }
+      row.insertCell().append(
+      button("Change", item, change),
+      button("Remove", item, remove),
+    );
   shop.hidden = false;
   return `Items on your shelf: ${items.length}`;
 }
@@ -61,9 +65,49 @@ itemForm.addEventListener("submit", (event) => {
     quantity: Number(data.get("quantity")),
   };
   attempt(async () => {
-    await ask("POST", url, item);
+        if (changing) {
+      await ask("PUT", `${url}/${changing}`, item);
+    } else {
+      await ask("POST", url, item);
+    }
     itemForm.reset();
     await showShelf();
     return `Saved ${item.name}.`;
   });
+});
+
+const title = document.querySelector("#title");
+let changing = null;
+
+function button(label, item, action) {
+  const made = document.createElement("button");
+  made.type = "button";
+  made.textContent = label;
+  made.ariaLabel = `${label} ${item.name}`;
+  made.addEventListener("click", () => action(item));
+  return made;
+}
+
+function change(item) {
+  const price = (item.price_cents / 100).toFixed(2);
+  changing = item.id;
+  title.textContent = `Change ${item.name}`;
+  itemForm.elements.name.value = item.name;
+  itemForm.elements.price.value = price;
+  itemForm.elements.quantity.value = item.quantity;
+  itemForm.elements.name.focus();
+}
+
+function remove(item) {
+  if (!confirm(`Remove ${item.name}?`)) return;
+  attempt(async () => {
+    await ask("DELETE", `${url}/${item.id}`);
+    await showShelf();
+    return `Removed ${item.name}.`;
+  });
+}
+
+itemForm.addEventListener("reset", () => {
+  changing = null;
+  title.textContent = "Add an item";
 });
