@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "LocalLens",
+  "version": "1.0",
+  "description": "Find this product in shops near you.",
+  "action": { "default_popup": "popup.html" },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "geolocation"
+  ],
+  "host_permissions": ["http://127.0.0.1:8001/*"]
+}

@@ -86,25 +86,27 @@ first. `q` 1 to 300 characters; `lat` -90 to 90; `lon` -180 to 180;
 
 ### Task 4: Owner page
 
-**Files:** `main.py`, `static/owner.html`, `static/owner.js`, `test_app.py`
+**Files:** `main.py`, `owner/index.html`, `owner/script.js`, `owner/style.css`,
+`test_app.py`
 
 **Consumes:** `hash_key`. **Produces:** `GET/POST /api/inventory`,
 `PUT/DELETE /api/inventory/{item_id}` with header `X-Store-Key`; body
 `{name, price_cents >= 0, quantity >= 0}`; page at `/owner`.
 
-- [ ] Tests: missing or wrong key gives 401; another shop's item gives 404
-- [ ] Addresses, then the page (labels on every field, `textContent` for names)
-- [ ] Commit
+- [x] Tests: missing or wrong key gives 401; another shop's item gives 404
+- [x] Addresses, then the page (labels on every field, `textContent` for names)
+- [x] Commit
 
 ### Task 5: Extension
 
-**Files:** `static/practice.html`, `extension/manifest.json`,
-`extension/popup.html`, `extension/popup.js`, `main.py` (`/practice`)
+**Files:** `practice/index.html`, `extension/manifest.json`,
+`extension/popup.html`, `extension/popup.js`, `extension/popup.css`,
+`main.py` (`/practice`)
 
 **Consumes:** the search address.
 
-- [ ] Practice page with `<h1 id="productTitle">`
-- [ ] Manifest V3: permissions `activeTab`, `scripting`, `storage`, `geolocation`;
+- [x] Practice page with `<h1 id="productTitle">`
+- [x] Manifest V3: permissions `activeTab`, `scripting`, `storage`, `geolocation`;
       host permission `http://127.0.0.1:8001/*`
 - [ ] Popup: read `#productTitle`, else "page not supported" plus a search box
 - [ ] Location with typed fallback; radius choice; both saved

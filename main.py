@@ -16,6 +16,10 @@ app.mount(
     "/owner",
     StaticFiles(directory="owner", html=True),
 )
+app.mount(
+    "/practice",
+    StaticFiles(directory="practice", html=True),
+)
 
 @app.get("/")
 def home():
