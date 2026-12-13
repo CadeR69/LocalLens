@@ -89,7 +89,8 @@ on 2026-12-12 so every line is one Cade can explain.
 
 - No `str | None` style type hints (Python 3.9).
 - The database file, keys and `.venv` stay out of Git.
-- Cade types the code; Claude guides one step at a time.
+- Claude shows and explains the code one step at a time; Cade puts it in, runs
+  it and tests it.
 
 ## Checks
 
@@ -106,8 +107,7 @@ on 2026-12-12 so every line is one Cade can explain.
 5. Extension
 6. README and demo
 
-## Assumed, to confirm
+## Checked against the brief (2026-12-13)
 
-- The demo runs on Cade's laptop. If the bounty needs a public web address,
-  hosting is an extra step.
-- The bounty allows made-up shops and AI guidance.
+- The demo runs on Cade's laptop. A public web address is optional (+150 XP).
+- The brief says nothing either way about made-up shops or AI guidance.

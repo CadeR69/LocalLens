@@ -4,19 +4,22 @@ Shopping online? LocalLens shows which shops near you have the same thing.
 
 It's a Chrome extension with a small server behind it. Click it on an Amazon
 product page, and it lists nearby shops that carry that item, with the price,
-how many are left, how far away they are, and a map link.
+how many are left, when that was last updated, how far away they are, and a map
+link.
 
 The shops in this demo are made up.
 
 ## What it does
 
-| Job                                        | Where the code is        |
-| ------------------------------------------ | ------------------------ |
-| Reads the product name from the page       | `extension/popup.js`     |
-| Matches it against what the shops have     | `matching.py`            |
-| Lists nearby shops with price and stock    | `extension/popup.js`     |
-| Filters by location and distance           | `main.py`, `matching.py` |
-| Lets shop owners add, change, remove items | `owner/`, `main.py`      |
+| Job                                        | Where the code is               |
+| ------------------------------------------ | ------------------------------- |
+| Reads the product name from the page       | `extension/popup.js`            |
+| Matches it against what the shops have     | `matching.py`                   |
+| Lists nearby shops with price and stock    | `extension/popup.js`            |
+| Filters by location and distance           | `main.py`, `matching.py`        |
+| Shows when each item was last updated      | `main.py`, `extension/popup.js` |
+| Reuses an answer for 5 minutes (caching)   | `main.py`, `extension/popup.js` |
+| Lets shop owners add, change, remove items | `owner/`, `main.py`             |
 
 ## Run it
 
@@ -56,7 +59,7 @@ You need Python 3.9 or newer, and Chrome. On Windows, use
    remembers them for next time.
 3. Open a cordless drill on Amazon and click the icon again.
 4. Open <http://127.0.0.1:8001/owner>, enter a shop's key, and change an item.
-   Search again to see the change.
+   Press **Find shops** again to see the new stock and the new time.
 
 To run the checks: `.venv/bin/python test_app.py`
 
@@ -65,6 +68,8 @@ To run the checks: `.venv/bin/python test_app.py`
 - It reads Amazon product pages. Anywhere else, you type the product.
 - It matches names by the words they share. It can mix up sizes or models, and
   a page that says "Drill Driver" won't match a shop's "Cordless Drill".
+- Opening the popup can show an answer up to 5 minutes old. **Find shops** always
+  gets the latest.
 - Distance is a straight line, not the drive.
 - It runs on one computer. Real shops would need it on a public server.
 - A lost shop key can't be recovered.

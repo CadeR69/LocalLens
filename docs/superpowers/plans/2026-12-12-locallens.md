@@ -1,8 +1,8 @@
 # LocalLens Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:executing-plans. In this
-> project **Cade types every line**; Claude gives one step at a time with the code
-> shown and explained. Steps use checkbox (`- [ ]`) syntax.
+> project Claude shows and explains the code one step at a time, and Cade puts it
+> in, runs it and tests it. Steps use checkbox (`- [ ]`) syntax.
 
 **Goal:** A Chrome extension that shows which nearby shops have the product on the page.
 
@@ -137,7 +137,7 @@ The spec's list of six requirements was incomplete: the brief has nine.
 
 - [x] Opening the popup again within 5 minutes reuses the last answer
 - [x] The Find shops button always asks the server again
-- [ ] Test; add both to the README; commit
+- [x] Test; add both to the README; commit
 
 ### Task 9: Interviews
 
