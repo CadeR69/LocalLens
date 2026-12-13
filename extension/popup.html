@@ -1,22 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>LocalLens</title>
-  <link rel="stylesheet" href="popup.css">
-  <script src="popup.js" defer></script>
-</head>
-<body>
-  <h1>LocalLens</h1>
-  <form id="search-form">
-    <label>
-      Product
-      <input name="q" type="text"
-             maxlength="300" required>
-    </label>
-    <button type="submit">Find shops</button>
-  </form>
-  <p id="message" role="status"></p>
-  <ul id="results"></ul>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>LocalLens</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <h1>LocalLens</h1>
+    <form id="search-form">
+              <label>
+        Product
+        <input name="q" type="text" maxlength="300" required />
+      </label>
+      <label>
+        Latitude
+        <input
+          name="lat"
+          type="number"
+          step="any"
+          min="-90"
+          max="90"
+          required
+        />
+      </label>
+      <label>
+        Longitude
+        <input
+          name="lon"
+          type="number"
+          step="any"
+          min="-180"
+          max="180"
+          required
+        />
+      </label>
+      <button type="button" id="locate">Use my location</button>
+      <label>
+        Within
+        <select name="radius_miles">
+          <option value="5">5 miles</option>
+          <option value="10" selected>10 miles</option>
+          <option value="25">25 miles</option>
+          <option value="50">50 miles</option>
+        </select>
+      </label>
+      <button type="submit">Find shops</button>
+    </form>
+    <p id="message" role="status"></p>
+    <ul id="results"></ul>
+  </body>
 </html>

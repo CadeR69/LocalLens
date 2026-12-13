@@ -25,6 +25,38 @@ async function readPage() {
     return result?.result ?? "";
 }
 
+const server = "http://127.0.0.1:8001";
+const results = document.querySelector("#results");
+
+async function findShops() {
+    const search = new URLSearchParams(new FormData(form));
+    results.replaceChildren();
+    message.textContent = "Looking...";
+    const answer = await fetch(
+        `${server}/api/search?${search}`
+    ).catch(() => null);
+    if (!answer) {
+        message.textContent = "The LocalLens server isn't running.";
+        return;
+    }
+    if (!answer.ok) {
+        message.textContent = "Check the boxes and try again.";
+        return;
+    }
+    showShops(await answer.json());
+}
+
+function showShops(shops) {
+    message.textContent = shops.length
+        ? `Shops found: ${shops.length}`
+        : "No shops found nearby.";
+}
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    findShops();
+});
+
 async function start() {
     const title = await readPage().catch(() => "");
     if (!title) {
