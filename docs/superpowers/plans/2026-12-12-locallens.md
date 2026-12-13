@@ -153,5 +153,5 @@ The spec's list of six requirements was incomplete: the brief has nine.
 - [x] Its search fix: only load shops in a square around the shopper, sized by the
       distance they picked (its sample used a fixed size, which hid shops past
       about 11 miles). Its test layout suggestion was skipped
-- [ ] Submit
+- [x] Submitted 2026-12-13, without the interviews
 - [ ] Optional: a live link (+150 XP)

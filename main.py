@@ -15,6 +15,7 @@ import database
 from matching import matches, miles_between
 
 app = FastAPI()
+database.init_db()
 app.mount(
     "/owner",
     StaticFiles(directory="owner", html=True),
