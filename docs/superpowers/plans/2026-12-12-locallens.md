@@ -81,8 +81,8 @@ assert 68 < miles_between(36, -88, 37, -88) < 70
 first. `q` 1 to 300 characters; `lat` -90 to 90; `lon` -180 to 180;
 `radius_miles` over 0, up to 100, default 10.
 
-- [ ] Test with `fastapi.testclient.TestClient`: a bad `lat` gives 422
-- [ ] Write the address; try it in the browser; commit
+- [x] Test with `fastapi.testclient.TestClient`: a bad `lat` gives 422
+- [x] Write the address; try it in the browser; commit
 
 ### Task 4: Owner page
 

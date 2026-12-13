@@ -1,4 +1,10 @@
-from fastapi import FastAPI, Query
+from fastapi import (
+    Depends,
+    FastAPI,
+    Header,
+    HTTPException,
+    Query,
+)
 
 import database
 from matching import matches, miles_between
@@ -45,3 +51,23 @@ def search(
 
     results.sort(key=lambda r: r["distance_miles"])
     return results
+
+
+def find_store(x_store_key: str = Header(default="")):
+    stores = database.run(
+        "SELECT id FROM stores WHERE key_hash = ?",
+        [database.hash_key(x_store_key)],
+    )
+    if not stores:
+        raise HTTPException(401, "Wrong store key")
+    return stores[0]["id"]
+
+
+@app.get("/api/inventory")
+def list_items(store: int = Depends(find_store)):
+    return database.run("""
+        SELECT id, name, price_cents, quantity
+        FROM items
+        WHERE store_id = ?
+        ORDER BY name
+    """, [store])

@@ -25,3 +25,11 @@ CREATE TABLE IF NOT EXISTS items (
 """)
     conn.commit()
     conn.close()
+    
+    
+def run(sql, values=()):
+    conn = connect()
+    rows = conn.execute(sql, values).fetchall()
+    conn.commit()
+    conn.close()
+    return [dict(row) for row in rows]
