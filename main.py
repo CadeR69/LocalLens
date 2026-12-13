@@ -74,7 +74,7 @@ def list_items(store: int = Depends(find_store)):
     """, [store])
     
     
-    class Item(BaseModel):
+class Item(BaseModel):
     name: str = Field(pattern=r"\w", max_length=200)
     price_cents: int = Field(ge=0, le=10_000_000)
     quantity: int = Field(ge=0, le=1_000_000)
